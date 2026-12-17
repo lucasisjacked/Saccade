@@ -1,0 +1,8 @@
+experiment,brian2_s_per_trial_first_run,fast_s_per_trial_first_run,speedup_first_run,brian2_s_per_trial_rerun,fast_s_per_trial_rerun,speedup_rerun
+sugarR_v783,6.1,0.81,7.5,6.0,0.73,8.2
+waterR_v783,6.3,0.38,16.6,5.8,0.35,16.6
+sugarR_ir94e_v783,7.1,0.87,8.2,7.0,0.85,8.2
+JON_F_v783,8.5,0.3,28.3,7.9,0.32,24.7
+JON_CE_v783,9.0,1.36,6.6,8.5,1.38,6.2
+JON_all_v783,12.4,2.55,4.9,12.6,2.5,5.0
+sum of the six,49.4,6.27,7.9,47.8,6.13,7.8

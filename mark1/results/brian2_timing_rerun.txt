@@ -1,0 +1,6 @@
+[sim_brian] saved results/brian2_spikes/sugarR_v783/trials_003-005.parquet: 40,907 spikes, build 2 s, total 20 s (6.0 s per trial)
+[sim_brian] saved results/brian2_spikes/waterR_v783/trials_003-005.parquet: 15,466 spikes, build 2 s, total 19 s (5.8 s per trial)
+[sim_brian] saved results/brian2_spikes/sugarR_ir94e_v783/trials_003-005.parquet: 42,503 spikes, build 2 s, total 23 s (7.0 s per trial)
+[sim_brian] saved results/brian2_spikes/JON_F_v783/trials_003-005.parquet: 29,214 spikes, build 2 s, total 25 s (7.9 s per trial)
+[sim_brian] saved results/brian2_spikes/JON_CE_v783/trials_003-005.parquet: 45,109 spikes, build 2 s, total 27 s (8.5 s per trial)
+[sim_brian] saved results/brian2_spikes/JON_all_v783/trials_003-005.parquet: 85,682 spikes, build 2 s, total 40 s (12.6 s per trial)
