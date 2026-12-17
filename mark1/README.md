@@ -2,7 +2,7 @@
 
 A fast simulator for one model: the whole-brain leaky integrate-and-fire model of the adult fruit fly from Shiu et al. (*Nature* 634, 2024). The model gives every synapse in the FlyWire connectome a weight equal to its synapse count times one constant, with the sign set by the predicted neurotransmitter. Shiu et al. run it in Brian2. Mark I runs the same equations as a compiled numba event loop.
 
-It does not run other models. A general-purpose simulator is Mark II.
+It does not run other models.
 
 ## What it does
 
