@@ -1,0 +1,7 @@
+# downloaded data: rebuilt by mark1/get_data.sh, never committed
+mark1/data/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

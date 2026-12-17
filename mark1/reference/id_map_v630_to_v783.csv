@@ -1,0 +1,6 @@
+set,v630_id,v630_n_partners_shared,v783_best,cosine_best,v783_second,cosine_second,best_cell_type,best_side,best_in_other_set_member,setmate_cell_types
+neu_sugar,720575940620900446,91,720575940639259967,1.0,720575940618709371,0.424,LB3c,left,False,"{""LB3c"": 9, ""LB3d"": 5, ""LB4b"": 4, ""LB3b"": 2}"
+neu_bitter,720575940618600651,94,720575940619072513,1.0,720575940620129182,0.344,LB1c,left,False,"{""LB1a"": 8, ""LB1d"": 5, ""LB1c"": 4, ""LB1b"": 3}"
+neu_JON_CE,720575940626307902,20,720575940625054647,1.0,720575940638571486,0.465,JO-EV3,left,False,"{""JO-EV1"": 11, ""JO-EV3"": 9, ""JO-ED2_a"": 7, ""JO-ED2_b"": 7, ""JO-EV2"": 6, ""JO-ED1"": 5, ""JO-CL"": 5, ""JO-ED2_c"": 4, ""JO-CM"": 4, ""JO-EV5"": 4, ""JO-EV4"": 3, ""JO-CA1"": 2, ""JO-EV6"": 1, ""JO-CA2"": 1}"
+neu_sugar_left,720575940627961104,46,720575940630882039,0.993,720575940618709371,0.793,LB4b,right,False,"{""LB3c"": 5, ""LB4b"": 4}"
+three_inhibitory_0,720575940636066222,934,720575940625223944,0.998,720575940636645624,0.45,CB0443,left,False,{}
