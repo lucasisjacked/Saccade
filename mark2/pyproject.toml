@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saccade-mk2"
+version = "0.1.0"
+description = "A fast simulator for networks of leaky integrate-and-fire neurons, checked against Brian2"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Lucas Watt" }]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "scipy", "brian2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

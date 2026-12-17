@@ -5,7 +5,7 @@ Fast simulators for fly brain models. Saccade came out of In-Flyght, a project t
 | Version | Folder | State |
 |---|---|---|
 | Mark I | [`mark1/`](mark1/) | Runs one model, the whole-brain model of Shiu et al. (2024). |
-| Mark II | `mark2/` | In progress. Not in this repo yet. |
+| Mark II | [`mark2/`](mark2/) | Runs a fixed set of integrate-and-fire models, checked against Brian2 and run on the same fly brain model. |
 
 ## Mark I
 
