@@ -20,7 +20,7 @@ Both were checked against Brian2. Atlas gives identical spike times on 21 small 
 
 ## Saccade Mayflower
 
-Saccade Mayflower reimplements Shiu et al.'s leaky integrate-and-fire model of the adult fruit fly brain (FlyWire v783 connectome, 138,639 neurons) as a compiled numba event loop. On seven whole-brain experiments its firing rates match Brian2's with a correlation of 0.9995 or higher. On six of them a 1-second trial took 6.3 s in total against 49.4 s for Brian2, about 8 times faster (5 to 28 times by experiment).
+Saccade Mayflower reimplements Shiu et al.'s leaky integrate-and-fire model of the adult fruit fly brain (FlyWire v783 connectome, 138,639 neurons) as a compiled numba event loop. On seven whole-brain experiments its firing rates match Brian2's with a correlation of 0.9995 or higher. On six of them a 1-second trial took 6.3s in total against 49.4s for Brian2, about 8 times faster (5 to 28 times by experiment).
 
 That comparison is against Brian2's default runtime mode, for this one model only, from single timed runs on a 2-core cloud workspace. Brian2's C++ standalone mode and GPU back ends were not timed. Details, tables and the rest of the caveats are in [`mayflower/README.md`](mayflower/README.md) and [`mayflower/results/README.md`](mayflower/results/README.md).
 
