@@ -1,6 +1,6 @@
 # Saccade
 
-Fast simulators for fly brain models. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
+Saccade is an extremley fast set computational neuroscience simulators. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
 
 | Version | Folder | State |
 |---|---|---|
