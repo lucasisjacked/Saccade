@@ -10,7 +10,7 @@ Shiu et al. run their model in Brian2. Brian2 takes any equations you write and 
 
 Saccade gives up generality. The neuron and synapse types are fixed in the code, so each simulator is a compiled loop built around them. Atlas can also update only the neurons that have received input, which matters because only a few hundred of the 138,639 neurons fire at all in a trial.
 
-Both were checked against Brian2. Atlas gives identical spike times on 21 small test networks, Mayflower on a two-neuron test, and on the fly brain model both match Brian2's per-neuron firing rates with a correlation of 0.9995 or higher. What you give up is range: no custom equations and no plasticity.
+Both were checked against Brian2. Atlas gives identical spike times on 21 small test networks, Mayflower on a two-neuron test, and on the fly brain model both match Brian2's per-neuron firing rates with a correlation of 0.9995 or higher.
 
 | Version | Folder | What it is for |
 |---|---|---|
