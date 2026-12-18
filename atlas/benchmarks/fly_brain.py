@@ -12,6 +12,9 @@ https://github.com/philshiu/Drosophila_brain_model (MIT licence) and are not cop
 
     python3 benchmarks/fly_brain.py run atlas sugarR --trials 30 --shiu DIR --flyght-src DIR --out OUT
     python3 benchmarks/fly_brain.py compare sugarR --a atlas --b mayflower --out OUT
+
+run `bash ../mayflower/get_data.sh` first; then DIR for --shiu is ../mayflower/data/Drosophila_brain_model and DIR for
+--flyght-src is ../mayflower/src (the folder holding sim_fast.py and experiments.py).
 """
 from __future__ import annotations
 

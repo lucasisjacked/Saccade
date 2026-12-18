@@ -1,11 +1,21 @@
 # Saccade
 
-Saccade is an extremley fast set computational neuroscience simulators. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
+Saccade is an extremely fast set of computational neuroscience simulators. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
 
-| Version | Folder | State |
+## The problem with Brian2
+
+Shiu et al. run their model in Brian2. Brian2 takes any equations you write and builds code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and about 15 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
+
+## What Saccade does about it
+
+Saccade gives up generality. The neuron and synapse types are fixed in the code, so each simulator is a compiled loop built around them. Atlas can also update only the neurons that have received input, which matters because only a few hundred of the 138,639 neurons fire at all in a trial.
+
+Both were checked against Brian2. Atlas gives identical spike times on 21 small test networks, Mayflower on a two-neuron test, and on the fly brain model both match Brian2's per-neuron firing rates with a correlation of 0.9995 or higher. What you give up is range: no custom equations and no plasticity.
+
+| Version | Folder | What it is for |
 |---|---|---|
-| Saccade Mayflower | [`mayflower/`](mayflower/) | Runs one model, the whole-brain model of Shiu et al. (2024). |
-| Saccade Atlas | [`atlas/`](atlas/) | Runs a fixed set of integrate-and-fire models, checked against Brian2 and run on the same fly brain model. |
+| Saccade Mayflower | [`mayflower/`](mayflower/) | Running Shiu et al.'s fly brain model many times: stimulation experiments, sensitivity sweeps and changing the weights. It runs that one model and nothing else. |
+| Saccade Atlas | [`atlas/`](atlas/) | Running your own networks of leaky integrate-and-fire neurons from Python, from a small fixed set of neuron types. The fly brain model runs on it too. |
 | Saccade Myriad | none yet | In progress. Planned to take any differential equation and run any connectome. |
 
 ## Saccade Mayflower
@@ -13,6 +23,14 @@ Saccade is an extremley fast set computational neuroscience simulators. Saccade 
 Saccade Mayflower reimplements Shiu et al.'s leaky integrate-and-fire model of the adult fruit fly brain (FlyWire v783 connectome, 138,639 neurons) as a compiled numba event loop. On seven whole-brain experiments its firing rates match Brian2's with a correlation of 0.9995 or higher. On six of them a 1-second trial took 6.3 s in total against 49.4 s for Brian2, about 8 times faster (5 to 28 times by experiment).
 
 That comparison is against Brian2's default runtime mode, for this one model only, from single timed runs on a 2-core cloud workspace. Brian2's C++ standalone mode and GPU back ends were not timed. Details, tables and the rest of the caveats are in [`mayflower/README.md`](mayflower/README.md) and [`mayflower/results/README.md`](mayflower/results/README.md).
+
+## Saccade Atlas
+
+Saccade Atlas is a C core called from Python. It runs networks of leaky integrate-and-fire neurons (delta, current-based and conductance-based), with a delay on every synapse, Poisson inputs, and spike and state recording. It is not tied to the fly brain: the fly brain model is one of the five networks it was timed on. On 21 small test networks its spike times and neuron ids are identical to Brian2's.
+
+Against Brian2's C++ standalone mode, one thread each, Atlas ran 1.8 to 4.5 times faster on five networks (4,000 to 138,639 neurons). The average of the five median speed-ups is 3.0 times (3.1 times if each side's fastest run is used). On the fly brain model, 1 s of simulated time took 1.08 s against 3.07 s for Brian2. Mayflower is still faster than Atlas on that model, as you would expect from a simulator written for one model.
+
+Those timings are for the simulation loop only (building and compiling are left out on both sides) and come from a shared 2-core cloud machine whose results varied by about 40% between identical runs. They have not been repeated on a desktop. Brian2's multi-thread and GPU modes were not timed, and only Linux has been tested. The speed-up figures for Mayflower and Atlas use different Brian2 modes (default runtime mode and C++ standalone), so they should not be compared with each other. Install steps, tables and the rest of the caveats are in [`atlas/README.md`](atlas/README.md).
 
 ## Credit
 

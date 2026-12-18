@@ -89,7 +89,7 @@ met on four of five networks by the medians and on all five by the fastest runs.
 on a desktop machine. The random networks are the ones in `benchmarks/networks.py`.
 
 To rerun: `python3 benchmarks/bench_vs_brian2.py va brunel cuba10k cuba100k --repeats 5 --label mymachine`.
-The fly brain row also needs the data files from the Shiu et al. repository; see `benchmarks/fly_brain.py`.
+The fly brain row also needs the data files from the Shiu et al. repository: run `bash ../mayflower/get_data.sh` first, then see `benchmarks/fly_brain.py`.
 
 Mayflower is still faster than Atlas on the fly brain model (0.57 s against 0.64 s per trial in a run on the same
 machine), as expected for a simulator written for one model.
