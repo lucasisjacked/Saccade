@@ -1,6 +1,6 @@
 # Saccade
 
-Saccade is a set of extremely fast computational neruoscience simulators, built for spiking neural networks. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
+Saccade is a set of extremely fast computational neuroscience simulators, built for spiking neural networks. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
 
 ## The problem with Brian2
 
