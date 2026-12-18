@@ -16,7 +16,7 @@ That comparison is against Brian2's default runtime mode, for this one model onl
 
 ## Credit
 
-The model, the connectome files and the experiment definitions are from Shiu et al. (2024), *Nature* 634, 210-219, https://doi.org/10.1038/s41586-024-07763-9. Their code is at [philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model) (MIT license, copy in [`third_party/LICENSE-Shiu`](third_party/LICENSE-Shiu)). The connectome is FlyWire (Dorkenwald et al. 2024, *Nature*). This is not an official release from the Shiu lab.
+The model, the connectome files and the experiment definitions are from Shiu et al. (2024), *Nature* 634, 210-219, https://doi.org/10.1038/s41586-024-07763-9. Their code is at [philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model) (MIT license, copy in [`third_party/LICENSE-Shiu`](third_party/LICENSE-Shiu)). The connectome is FlyWire (Dorkenwald et al. 2024, *Nature*).
 
 ## License
 
