@@ -4,7 +4,7 @@ Saccade is a set of extremely fast computational neuroscience simulators, built 
 
 ## The problem with Brian2
 
-Shiu et al. run their model in Brian2. Brian2 takes any equations you write and builds code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and about 15 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
+Shiu et al. run their model in Brian2. Brian2 takes any equations you write and builds code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and 54.5 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
 
 ## What Saccade does differently
 
