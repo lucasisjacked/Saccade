@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads Shiu et al.'s model code and the FlyWire v630 and v783 connectomes
-# into data/ (git-ignored). Run from mark1/:  bash get_data.sh
+# into data/ (git-ignored). Run from mayflower/:  bash get_data.sh
 #
 # The repo is pinned to an exact commit so every rebuild uses the same data.
 # Change the commit here on purpose, never by accident.

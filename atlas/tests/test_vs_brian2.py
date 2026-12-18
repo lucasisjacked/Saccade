@@ -100,7 +100,7 @@ def test_different_time_step():
 def test_per_neuron_refractory_periods_in_cuba():
     # Shiu et al. give some neurons no refractory period; here every neuron has its own value
     from brian_ref import load_brian2  # noqa: F401
-    import saccade_mk2 as sc
+    import saccade_atlas as sc
     # same network twice in Saccade: array of identical values must equal the scalar form
     base = random_net("lif_cuba", 6)
     a = run_pair("lif_cuba", t_ref=2.0, unless=("v", "ge"), **base)

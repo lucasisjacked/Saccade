@@ -1,5 +1,5 @@
-# downloaded data: rebuilt by mark1/get_data.sh, never committed
-mark1/data/
+# downloaded data: rebuilt by mayflower/get_data.sh, never committed
+mayflower/data/
 
 __pycache__/
 *.pyc

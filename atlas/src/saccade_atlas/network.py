@@ -3,7 +3,7 @@
 Units are milliseconds, millivolts and hertz. Plain floats and numpy arrays are used everywhere.
 
     import numpy as np
-    import saccade_mk2 as sc
+    import saccade_atlas as sc
 
     net = sc.Network(dt=0.1, seed=1)
     exc = net.add_population(3200, "lif_coba", v_rest=-49, v_reset=-60, v_th=-50, tau_m=20,

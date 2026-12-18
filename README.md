@@ -4,15 +4,15 @@ Saccade is an extremley fast set computational neuroscience simulators. Saccade 
 
 | Version | Folder | State |
 |---|---|---|
-| Saccade Mayflower | [`mark1/`](mark1/) | Runs one model, the whole-brain model of Shiu et al. (2024). |
-| Saccade Atlas | [`mark2/`](mark2/) | Runs a fixed set of integrate-and-fire models, checked against Brian2 and run on the same fly brain model. |
+| Saccade Mayflower | [`mayflower/`](mayflower/) | Runs one model, the whole-brain model of Shiu et al. (2024). |
+| Saccade Atlas | [`atlas/`](atlas/) | Runs a fixed set of integrate-and-fire models, checked against Brian2 and run on the same fly brain model. |
 | Saccade Myriad | none yet | In progress. Planned to take any differential equation and run any connectome. |
 
 ## Saccade Mayflower
 
 Saccade Mayflower reimplements Shiu et al.'s leaky integrate-and-fire model of the adult fruit fly brain (FlyWire v783 connectome, 138,639 neurons) as a compiled numba event loop. On seven whole-brain experiments its firing rates match Brian2's with a correlation of 0.9995 or higher. On six of them a 1-second trial took 6.3 s in total against 49.4 s for Brian2, about 8 times faster (5 to 28 times by experiment).
 
-That comparison is against Brian2's default runtime mode, for this one model only, from single timed runs on a 2-core cloud workspace. Brian2's C++ standalone mode and GPU back ends were not timed. Details, tables and the rest of the caveats are in [`mark1/README.md`](mark1/README.md) and [`mark1/results/README.md`](mark1/results/README.md).
+That comparison is against Brian2's default runtime mode, for this one model only, from single timed runs on a 2-core cloud workspace. Brian2's C++ standalone mode and GPU back ends were not timed. Details, tables and the rest of the caveats are in [`mayflower/README.md`](mayflower/README.md) and [`mayflower/results/README.md`](mayflower/results/README.md).
 
 ## Credit
 

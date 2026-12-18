@@ -1,5 +1,5 @@
 # Deterministic two-neuron test: neuron A driven every other step, A -> B with several weights.
-# Brian2 (Shiu equations) and src/sim_fast.py must give identical spike steps. Run from mark1/:
+# Brian2 (Shiu equations) and src/sim_fast.py must give identical spike steps. Run from mayflower/:
 #   python3 src/two_neuron_test.py
 import sys, math; sys.path.insert(0, 'src'); sys.path.insert(0, 'data/Drosophila_brain_model')
 import numpy as np

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-import saccade_mk2 as sc
+import saccade_atlas as sc
 
 brian2 = None
 

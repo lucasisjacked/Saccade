@@ -1,6 +1,6 @@
 """Benchmark networks, written once as data and built in both simulators.
 
-Each `*_data(seed)` returns a plain dict (sizes, parameters, connection arrays, initial state). `build_mk2(data)`
+Each `*_data(seed)` returns a plain dict (sizes, parameters, connection arrays, initial state). `build_atlas(data)`
 and `build_brian2(data)` turn it into a runnable network. The two builds use identical connections.
 Units: ms, mV, Hz.
 """
@@ -89,8 +89,8 @@ DATA = {"va": va_data, "brunel": brunel_data,
 
 # ------------------------------------------------------------------ Saccade Atlas
 
-def build_mk2(d, update="auto", seed=1):
-    import saccade_mk2 as sc
+def build_atlas(d, update="auto", seed=1):
+    import saccade_atlas as sc
     model = {"coba": "lif_coba", "cuba": "lif_cuba", "delta": "lif_delta"}[d["kind"]]
     net = sc.Network(dt=d["dt"], seed=seed)
     P = d["params"]

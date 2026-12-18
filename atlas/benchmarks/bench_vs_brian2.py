@@ -38,8 +38,8 @@ def brian2_spikes(directory):
     return int(os.path.getsize(f[0]) // 4) if f else None      # int32 neuron indices, one per spike
 
 
-def agree(b2_total, mk2_totals):
-    m = np.asarray(mk2_totals, float)
+def agree(b2_total, atlas_totals):
+    m = np.asarray(atlas_totals, float)
     mean, sd = m.mean(), (m.std(ddof=1) if len(m) > 1 else 0.0)
     if sd == 0:
         return bool(b2_total == mean), None
@@ -71,17 +71,17 @@ def run_synthetic(name, repeats, workdir, rebuild):
             subprocess.run(["rm", "-rf", directory])
         bs.build(d, directory)
     build_s = time.time() - t0
-    b2_times, mk2_times, mk2_spikes = [bs.last_time(directory)], [], []
+    b2_times, atlas_times, atlas_spikes = [bs.last_time(directory)], [], []
     for r in range(repeats):
-        net, mon = nw.build_mk2(d, seed=1000 + r)
+        net, mon = nw.build_atlas(d, seed=1000 + r)
         net.run(d["duration"])
-        mk2_times.append(net.last_run_seconds)
-        mk2_spikes.append(int(mon.count))
+        atlas_times.append(net.last_run_seconds)
+        atlas_spikes.append(int(mon.count))
         del net, mon
         if r < repeats - 1:
             b2_times.append(bs.rerun(directory))
     return dict(name=name, neurons=d["n"], synapses=n_syn, duration_ms=d["duration"], dt_ms=d["dt"],
-                b2_times=b2_times, mk2_times=mk2_times, b2_spikes=brian2_spikes(directory), mk2_spikes=mk2_spikes,
+                b2_times=b2_times, atlas_times=atlas_times, b2_spikes=brian2_spikes(directory), atlas_spikes=atlas_spikes,
                 b2_build_s=build_s)
 
 
@@ -99,19 +99,19 @@ def run_fly(repeats, workdir, shiu, flyght_src, exp, rebuild):
     build_s = time.time() - t0
     b2_times = [bf.loop_seconds(directory)]          # time of the run that just built it
     # a Brian2 run between every two Atlas trials, so both see the same machine load
-    ids, counts, secs, mk2_build = fb.run_mk2(exp, repeats, shiu, flyght_src,
+    ids, counts, secs, atlas_build = fb.run_atlas(exp, repeats, shiu, flyght_src,
                                               after_trial=lambda t: b2_times.append(bf.rerun(directory)) if t < repeats - 1 else None)
     return dict(name="fly_" + exp, neurons=int(len(ids)), synapses=15091983, duration_ms=1000.0, dt_ms=0.1,
-                b2_times=b2_times, mk2_times=[float(x) for x in secs], b2_spikes=brian2_spikes(directory),
-                mk2_spikes=[int(x) for x in counts.sum(axis=1)], b2_build_s=build_s)
+                b2_times=b2_times, atlas_times=[float(x) for x in secs], b2_spikes=brian2_spikes(directory),
+                atlas_spikes=[int(x) for x in counts.sum(axis=1)], b2_build_s=build_s)
 
 
 def summarize(r):
-    ok, z = agree(r["b2_spikes"], r["mk2_spikes"])
+    ok, z = agree(r["b2_spikes"], r["atlas_spikes"])
     r["agree"], r["z"] = ok, z
-    r["b2_median"], r["mk2_median"] = float(np.median(r["b2_times"])), float(np.median(r["mk2_times"]))
-    r["ratio_median"] = r["b2_median"] / r["mk2_median"]
-    r["ratio_best"] = min(r["b2_times"]) / min(r["mk2_times"])      # best of the repeats on each side
+    r["b2_median"], r["atlas_median"] = float(np.median(r["b2_times"])), float(np.median(r["atlas_times"]))
+    r["ratio_median"] = r["b2_median"] / r["atlas_median"]
+    r["ratio_best"] = min(r["b2_times"]) / min(r["atlas_times"])      # best of the repeats on each side
     return r
 
 
@@ -122,7 +122,7 @@ def table(rows):
         rng = lambda t: f"{np.median(t):.3f} ({min(t):.3f} to {max(t):.3f})"
         sp = f"{r['ratio_median']:.2f}x | {r['ratio_best']:.2f}x" if r["agree"] else "not reported | not reported"
         z = "exact" if r["z"] is None and r["agree"] else (f"z = {r['z']:+.1f}" if r["z"] is not None else "no")
-        out.append(f"| {r['name']} | {r['neurons']:,} | {r['synapses']:,} | {rng(r['b2_times'])} | {rng(r['mk2_times'])} | {sp} | {z} |")
+        out.append(f"| {r['name']} | {r['neurons']:,} | {r['synapses']:,} | {rng(r['b2_times'])} | {rng(r['atlas_times'])} | {sp} | {z} |")
     return "\n".join(out)
 
 
@@ -160,8 +160,8 @@ def main():
         r = summarize(r)
         saved["rows"][r["name"]] = r
         json.dump(saved, open(path, "w"), indent=1)
-        print(f"{r['name']}: Brian2 {r['b2_median']:.3f} s, Atlas {r['mk2_median']:.3f} s, ratio {r['ratio_median']:.2f}, "
-              f"spikes Brian2 {r['b2_spikes']} vs Atlas {r['mk2_spikes']}, agree={r['agree']} z={r['z']}", flush=True)
+        print(f"{r['name']}: Brian2 {r['b2_median']:.3f} s, Atlas {r['atlas_median']:.3f} s, ratio {r['ratio_median']:.2f}, "
+              f"spikes Brian2 {r['b2_spikes']} vs Atlas {r['atlas_spikes']}, agree={r['agree']} z={r['z']}", flush=True)
     rows = list(saved["rows"].values())
     open(os.path.join(resdir, f"bench_{a.label}.md"), "w").write(table(rows) + "\n")
     print(table(rows))

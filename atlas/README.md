@@ -4,7 +4,7 @@ A simulator for networks of leaky integrate-and-fire neurons. The core is C, cal
 runs a fixed set of neuron models on one thread and is checked against Brian2 on spike times, on state traces,
 and on large networks. The aim is to be 2 to 3 times faster than Brian2's C++ standalone mode on the same network.
 
-Saccade Mayflower (`../mark1/`) is the simulator written only for the Shiu et al. fly brain model. Atlas
+Saccade Mayflower (`../mayflower/`) is the simulator written only for the Shiu et al. fly brain model. Atlas
 is the general version: the same fly brain model runs through its normal interface, with no model-specific code.
 
 Status: version 0.1.0. Tested on Linux only.
@@ -24,7 +24,7 @@ The tests need `pytest`, `scipy` and `brian2`.
 ## Example
 
     import numpy as np
-    import saccade_mk2 as sc
+    import saccade_atlas as sc
 
     net = sc.Network(dt=0.1, seed=1)                      # ms
     pop = net.add_population(4000, "lif_coba", v_rest=-49, v_reset=-60, v_th=-50, tau_m=20,

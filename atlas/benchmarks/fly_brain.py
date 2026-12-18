@@ -3,15 +3,15 @@
 This checks that the general simulator reproduces the published model. Three simulators can be run on
 the same experiment and compared:
 
-    mk2     Saccade Atlas (this package), built only from the public API (population, connect, add_drive)
-    mark1   Saccade Mayflower, the model-specific simulator of the In-Flyght project (src/sim_fast.py)
-    brian2  Shiu et al.'s own model.py, run by Brian2
+    atlas      Saccade Atlas (this package), built only from the public API (population, connect, add_drive)
+    mayflower  Saccade Mayflower, the model-specific simulator (mayflower/src/sim_fast.py)
+    brian2     Shiu et al.'s own model.py, run by Brian2
 
 The data files (Connectivity_783.parquet, Completeness_783.csv, model.py) come from
 https://github.com/philshiu/Drosophila_brain_model (MIT licence) and are not copied into this repository.
 
-    python3 benchmarks/fly_brain.py run mk2 sugarR --trials 30 --shiu DIR --flyght-src DIR --out OUT
-    python3 benchmarks/fly_brain.py compare sugarR --a mk2 --b mark1 --out OUT
+    python3 benchmarks/fly_brain.py run atlas sugarR --trials 30 --shiu DIR --flyght-src DIR --out OUT
+    python3 benchmarks/fly_brain.py compare sugarR --a atlas --b mayflower --out OUT
 """
 from __future__ import annotations
 
@@ -50,8 +50,8 @@ def load_shiu(shiu_dir):
     return comp.index.to_numpy().astype(np.int64), con
 
 
-def run_mk2(name, trials, shiu_dir, flyght_src, seed0=7000, after_trial=None):
-    import saccade_mk2 as sc
+def run_atlas(name, trials, shiu_dir, flyght_src, seed0=7000, after_trial=None):
+    import saccade_atlas as sc
     root_ids, con = load_shiu(shiu_dir)
     exc, exc2, r2 = load_experiment(name, flyght_src)
     index = {int(r): i for i, r in enumerate(root_ids)}
@@ -84,7 +84,7 @@ def run_mk2(name, trials, shiu_dir, flyght_src, seed0=7000, after_trial=None):
     return root_ids, counts, np.array(secs), build
 
 
-def run_mark1(name, trials, shiu_dir, flyght_src, seed0=7000):
+def run_mayflower(name, trials, shiu_dir, flyght_src, seed0=7000):
     sys.path.insert(0, flyght_src)
     from sim_fast import load_network, run_trials
     exc, exc2, r2 = load_experiment(name, flyght_src)
@@ -132,7 +132,7 @@ def run_brian2(name, trials, shiu_dir, flyght_src, seed0=7000):
     return comp.index.to_numpy().astype(np.int64), counts, np.array(secs), build
 
 
-RUNNERS = {"mk2": run_mk2, "mark1": run_mark1, "brian2": run_brian2}
+RUNNERS = {"atlas": run_atlas, "mayflower": run_mayflower, "brian2": run_brian2}
 
 
 def summarize(root_ids, counts, name):

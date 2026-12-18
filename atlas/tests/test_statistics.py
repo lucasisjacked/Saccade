@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from scipy import stats
 
-import saccade_mk2 as sc
+import saccade_atlas as sc
 
 CASES = [(1000, 0.002), (3000, 0.0123), (50, 0.3), (100000, 0.001), (5000, 0.9), (138639, 1e-4), (200, 0.5), (1, 0.015)]
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "saccade-mk2"
+name = "saccade-atlas"
 version = "0.1.0"
 description = "A fast simulator for networks of leaky integrate-and-fire neurons, checked against Brian2"
 readme = "README.md"

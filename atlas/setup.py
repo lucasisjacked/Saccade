@@ -10,6 +10,6 @@ from setuptools import Extension, setup
 
 flags = os.environ.get("SACCADE_CFLAGS", "-O3 -march=native -ffast-math -fno-finite-math-only").split()
 setup(
-    ext_modules=[Extension("saccade_mk2._saccade_core", ["csrc/saccade_core.c"], extra_compile_args=flags, libraries=["m"])],
+    ext_modules=[Extension("saccade_atlas._saccade_core", ["csrc/saccade_core.c"], extra_compile_args=flags, libraries=["m"])],
     package_dir={"": "src"},
 )
