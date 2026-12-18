@@ -1,4 +1,4 @@
-"""Saccade Mark I: a fast re-implementation of Shiu et al.'s LIF model.
+"""Saccade Mayflower: a fast re-implementation of Shiu et al.'s LIF model.
 
 Same model as data/Drosophila_brain_model/model.py, written as a compiled
 (numba) event loop instead of Brian2, so that weight sweeps and fitting can run

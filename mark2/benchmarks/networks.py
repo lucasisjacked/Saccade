@@ -87,7 +87,7 @@ DATA = {"va": va_data, "brunel": brunel_data,
         "cuba100k": lambda seed=1: random_cuba_data(seed, 100000, 100)}
 
 
-# ------------------------------------------------------------------ Saccade Mark II
+# ------------------------------------------------------------------ Saccade Atlas
 
 def build_mk2(d, update="auto", seed=1):
     import saccade_mk2 as sc

@@ -1,4 +1,4 @@
-| network | neurons | synapses | Brian2 standalone (s) | Mark II (s) | speed-up (median) | speed-up (best of repeats) | spikes agree |
+| network | neurons | synapses | Brian2 standalone (s) | Atlas (s) | speed-up (median) | speed-up (best of repeats) | spikes agree |
 |---|---|---|---|---|---|---|---|
 | va | 4,000 | 319,629 | 0.109 (0.106 to 0.112) | 0.040 (0.039 to 0.044) | 2.74x | 2.73x | exact |
 | brunel | 5,000 | 2,500,000 | 2.055 (1.870 to 2.215) | 0.455 (0.441 to 0.470) | 4.52x | 4.24x | z = +0.1 |

@@ -1,4 +1,4 @@
-"""Python interface to the Saccade Mark II core.
+"""Python interface to the Saccade Atlas core.
 
 Units are milliseconds, millivolts and hertz. Plain floats and numpy arrays are used everywhere.
 

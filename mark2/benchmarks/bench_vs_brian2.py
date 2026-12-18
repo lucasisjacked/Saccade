@@ -1,13 +1,13 @@
-"""Speed of Saccade Mark II against Brian2's C++ standalone mode, one thread each.
+"""Speed of Saccade Atlas against Brian2's C++ standalone mode, one thread each.
 
 For each network the same model, connectivity and initial state go to both simulators. Timing is the simulation
 loop only (code generation, compilation and network construction are left out on both sides), with a spike
-monitor recording every spike on both sides. Mark II and Brian2 runs alternate, so slow stretches of a shared
-machine hit both. Brian2 is built once and its compiled program is started again for each repeat; Mark II builds
+monitor recording every spike on both sides. Atlas and Brian2 runs alternate, so slow stretches of a shared
+machine hit both. Brian2 is built once and its compiled program is started again for each repeat; Atlas builds
 the network again for each repeat with a new seed, which also gives the run-to-run spread of the spike counts.
 
 A speed ratio is reported only if the spike statistics agree: the Brian2 total spike count has to lie within
-three standard deviations of the Mark II totals over the repeats (or equal them, where Mark II does not vary
+three standard deviations of the Atlas totals over the repeats (or equal them, where Atlas does not vary
 between seeds because the network has no random element). If they disagree the row says so and gives no ratio.
 
     python3 benchmarks/bench_vs_brian2.py va brunel cuba10k --repeats 5 --label local
@@ -98,7 +98,7 @@ def run_fly(repeats, workdir, shiu, flyght_src, exp, rebuild):
             raise RuntimeError("Brian2 build left no program")
     build_s = time.time() - t0
     b2_times = [bf.loop_seconds(directory)]          # time of the run that just built it
-    # a Brian2 run between every two Mark II trials, so both see the same machine load
+    # a Brian2 run between every two Atlas trials, so both see the same machine load
     ids, counts, secs, mk2_build = fb.run_mk2(exp, repeats, shiu, flyght_src,
                                               after_trial=lambda t: b2_times.append(bf.rerun(directory)) if t < repeats - 1 else None)
     return dict(name="fly_" + exp, neurons=int(len(ids)), synapses=15091983, duration_ms=1000.0, dt_ms=0.1,
@@ -116,7 +116,7 @@ def summarize(r):
 
 
 def table(rows):
-    out = ["| network | neurons | synapses | Brian2 standalone (s) | Mark II (s) | speed-up (median) | speed-up (best of repeats) | spikes agree |",
+    out = ["| network | neurons | synapses | Brian2 standalone (s) | Atlas (s) | speed-up (median) | speed-up (best of repeats) | spikes agree |",
            "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         rng = lambda t: f"{np.median(t):.3f} ({min(t):.3f} to {max(t):.3f})"
@@ -160,8 +160,8 @@ def main():
         r = summarize(r)
         saved["rows"][r["name"]] = r
         json.dump(saved, open(path, "w"), indent=1)
-        print(f"{r['name']}: Brian2 {r['b2_median']:.3f} s, Mark II {r['mk2_median']:.3f} s, ratio {r['ratio_median']:.2f}, "
-              f"spikes Brian2 {r['b2_spikes']} vs Mark II {r['mk2_spikes']}, agree={r['agree']} z={r['z']}", flush=True)
+        print(f"{r['name']}: Brian2 {r['b2_median']:.3f} s, Atlas {r['mk2_median']:.3f} s, ratio {r['ratio_median']:.2f}, "
+              f"spikes Brian2 {r['b2_spikes']} vs Atlas {r['mk2_spikes']}, agree={r['agree']} z={r['z']}", flush=True)
     rows = list(saved["rows"].values())
     open(os.path.join(resdir, f"bench_{a.label}.md"), "w").write(table(rows) + "\n")
     print(table(rows))

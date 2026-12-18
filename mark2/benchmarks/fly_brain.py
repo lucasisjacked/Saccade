@@ -1,10 +1,10 @@
-"""Shiu et al. (2024) whole-brain fly model, run through the general Saccade Mark II interface.
+"""Shiu et al. (2024) whole-brain fly model, run through the general Saccade Atlas interface.
 
 This checks that the general simulator reproduces the published model. Three simulators can be run on
 the same experiment and compared:
 
-    mk2     this package, built only from the public API (population, connect, add_drive)
-    mark1   the model-specific simulator of the In-Flyght project (src/sim_fast.py)
+    mk2     Saccade Atlas (this package), built only from the public API (population, connect, add_drive)
+    mark1   Saccade Mayflower, the model-specific simulator of the In-Flyght project (src/sim_fast.py)
     brian2  Shiu et al.'s own model.py, run by Brian2
 
 The data files (Connectivity_783.parquet, Completeness_783.csv, model.py) come from

@@ -1,6 +1,6 @@
-# Saccade Mark I
+# Saccade Mayflower
 
-A fast simulator for one model: the whole-brain leaky integrate-and-fire model of the adult fruit fly from Shiu et al. (*Nature* 634, 2024). The model gives every synapse in the FlyWire connectome a weight equal to its synapse count times one constant, with the sign set by the predicted neurotransmitter. Shiu et al. run it in Brian2. Mark I runs the same equations as a compiled numba event loop.
+A fast simulator for one model: the whole-brain leaky integrate-and-fire model of the adult fruit fly from Shiu et al. (*Nature* 634, 2024). The model gives every synapse in the FlyWire connectome a weight equal to its synapse count times one constant, with the sign set by the predicted neurotransmitter. Shiu et al. run it in Brian2. Mayflower runs the same equations as a compiled numba event loop.
 
 It does not run other models.
 
@@ -20,7 +20,7 @@ Tables and caveats are in [results/README.md](results/README.md).
 - The timings are single runs on a 2-core cloud workspace with one core used. Brian2's times depend a lot on whether the machine is busy.
 - Agreement with Brian2 is in the means over 30 trials. The random inputs differ, so individual spikes differ.
 - It copies a rule from Shiu's model as Brian2 runs it: synaptic input to a neuron is dropped while the neuron is refractory. Without that rule, neurons downstream of the stimulated ones fire 18 to 35% too fast. Real synapses don't work that way, but the aim here is to reproduce Shiu's model.
-- Mark I checks that the simulator matches Brian2. It does not test whether the model matches real flies.
+- Mayflower checks that the simulator matches Brian2. It does not test whether the model matches real flies.
 
 ## Run it
 

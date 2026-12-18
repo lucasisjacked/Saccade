@@ -1,10 +1,10 @@
-# Saccade Mark II
+# Saccade Atlas
 
 A simulator for networks of leaky integrate-and-fire neurons. The core is C, called from Python with ctypes. It
 runs a fixed set of neuron models on one thread and is checked against Brian2 on spike times, on state traces,
 and on large networks. The aim is to be 2 to 3 times faster than Brian2's C++ standalone mode on the same network.
 
-Mark I (`../mark1/`) is the simulator written only for the Shiu et al. fly brain model. Mark II
+Saccade Mayflower (`../mark1/`) is the simulator written only for the Shiu et al. fly brain model. Atlas
 is the general version: the same fly brain model runs through its normal interface, with no model-specific code.
 
 Status: version 0.1.0. Tested on Linux only.
@@ -53,27 +53,27 @@ Details of the exact step order and of every place where a choice had to be made
 
 ## How it was checked
 
-- `tests/test_vs_brian2.py`: 21 small networks run in Brian2 and in Mark II. Spike times and neuron ids are
+- `tests/test_vs_brian2.py`: 21 small networks run in Brian2 and in Atlas. Spike times and neuron ids are
   identical, and state traces agree to 1e-9 (1e-8 for COBA). They cover the refractory variants, reset of ge and
   gi, delta, CUBA and COBA, zero delay, and a different dt.
 - `tests/test_statistics.py`: the binomial sampler against the exact distribution, Poisson group rate and Fano
   factor, Poisson drive rates and per-neuron count distribution, and that `reset` repeats a run.
 - Large networks, compared with Brian2 standalone (`benchmarks/`): the Vogels-Abbott network gives exactly the
-  same spike count; the random networks give totals within three standard deviations of Mark II's spread over
-  seeds. Mark II and Brian2 use different random number generators, so networks with random elements are
+  same spike count; the random networks give totals within three standard deviations of Atlas's spread over
+  seeds. Atlas and Brian2 use different random number generators, so networks with random elements are
   compared by statistics, not spike by spike.
 - Fly brain (Shiu et al., v783 connectome, sugar-sensing experiment, 30 trials): per-neuron mean rates agree
-  with Shiu's own Brian2 trials with r = 0.9997 and with Mark I with r = 0.9998. The feeding readout neuron
-  (MN9) fires at 82.6 Hz in Mark II, 83.3 Hz in Brian2 and 84.1 Hz in Mark I.
+  with Shiu's own Brian2 trials with r = 0.9997 and with Mayflower with r = 0.9998. The feeding readout neuron
+  (MN9) fires at 82.6 Hz in Atlas, 83.3 Hz in Brian2 and 84.1 Hz in Mayflower.
 
 ## Speed
 
 One thread each, simulation loop only (code generation, compilation and network building are left out on both
-sides), spike monitor on in both. Mark II and Brian2 runs alternate. Seconds, median with the range over
+sides), spike monitor on in both. Atlas and Brian2 runs alternate. Seconds, median with the range over
 repeats. The last column compares the fastest run on each side, which is closer to an unloaded machine. A
 speed-up is only listed where the spike statistics agree.
 
-| network | neurons | synapses | Brian2 standalone | Mark II | speed-up, medians | speed-up, fastest runs |
+| network | neurons | synapses | Brian2 standalone | Atlas | speed-up, medians | speed-up, fastest runs |
 |---|---|---|---|---|---|---|
 | Vogels-Abbott, COBA | 4,000 | 320 thousand | 0.109 (0.106 to 0.112) | 0.040 (0.039 to 0.044) | 2.7x | 2.7x |
 | Brunel, delta, 400 Poisson inputs per neuron | 5,000 | 2.5 million | 2.06 (1.87 to 2.22) | 0.455 (0.441 to 0.470) | 4.5x | 4.2x |
@@ -83,7 +83,7 @@ speed-up is only listed where the spike statistics agree.
 
 These numbers come from a shared 2-core cloud machine (Intel Xeon 2.3 GHz, gcc 13.3, Brian2 2.11.0; 5 repeats,
 3 for the 100,000-neuron network, 7 for the 10,000-neuron one and 10 for the fly brain). That machine is noisy:
-the same Mark II run on the 10,000-neuron network took between 0.46 and 0.87 s on different occasions, with
+the same Atlas run on the 10,000-neuron network took between 0.46 and 0.87 s on different occasions, with
 identical code. The medians therefore carry an uncertainty of about 40%, and the goal of 2 to 3 times faster is
 met on four of five networks by the medians and on all five by the fastest runs. The numbers have not been repeated
 on a desktop machine. The random networks are the ones in `benchmarks/networks.py`.
@@ -91,7 +91,7 @@ on a desktop machine. The random networks are the ones in `benchmarks/networks.p
 To rerun: `python3 benchmarks/bench_vs_brian2.py va brunel cuba10k cuba100k --repeats 5 --label mymachine`.
 The fly brain row also needs the data files from the Shiu et al. repository; see `benchmarks/fly_brain.py`.
 
-Mark I is still faster than Mark II on the fly brain model (0.57 s against 0.64 s per trial in a run on the same
+Mayflower is still faster than Atlas on the fly brain model (0.57 s against 0.64 s per trial in a run on the same
 machine), as expected for a simulator written for one model.
 
 ## Limits
@@ -111,7 +111,7 @@ The fly brain model, parameters and connectome files used in the fly brain check
 Drosophila computational brain model reveals sensorimotor processing", Nature 634, 210-219 (2024), and the
 repository https://github.com/philshiu/Drosophila_brain_model (MIT license, copy in `../third_party/LICENSE-Shiu`).
 Those files are not copied here.
-The semantics Mark II reproduces are those of Brian2 (Stimberg, Brette and Goodman, "Brian 2, an intuitive and
+The semantics Atlas reproduces are those of Brian2 (Stimberg, Brette and Goodman, "Brian 2, an intuitive and
 efficient neural simulator", eLife 8:e47314, 2019), which is also the reference in every comparison.
 
 ## License

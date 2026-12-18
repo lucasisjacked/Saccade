@@ -1,4 +1,4 @@
-"""Shiu et al. (2024) fly brain model in Brian2's C++ standalone mode, for timing against Saccade Mark II.
+"""Shiu et al. (2024) fly brain model in Brian2's C++ standalone mode, for timing against Saccade Atlas.
 
 The equations, threshold, reset, refractory rule, delay and weights are the ones in Shiu et al.'s model.py
 (https://github.com/philshiu/Drosophila_brain_model, MIT licence), only built for the standalone device.

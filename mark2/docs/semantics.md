@@ -1,6 +1,6 @@
-# Semantics of Mark II
+# Semantics of Atlas
 
-What Mark II computes, step by step, and every place where a choice was made. These were checked against the C++
+What Atlas computes, step by step, and every place where a choice was made. These were checked against the C++
 that Brian2 2.11.0 generates, and the tests in `tests/test_vs_brian2.py` compare the two directly.
 
 ## One time step
@@ -13,7 +13,7 @@ Order within a step, the same as Brian2's default:
 4. Reset of the neurons that spiked: `v = v_reset`, and `ge = gi = 0` if `reset_syn` is on.
 
 A spike monitor records at the end of the step. Spike time is `step * dt`, as in Brian2. A state monitor records
-after the step; Brian2's StateMonitor records at the start of the step, so entry k of Mark II is entry k+1 of
+after the step; Brian2's StateMonitor records at the start of the step, so entry k of Atlas is entry k+1 of
 Brian2.
 
 ## Refractory period
@@ -57,7 +57,7 @@ That is what Brian2's `PoissonInput` does. How it is drawn depends on the case:
   compared with a table of the binomial distribution. The table stops where the remaining probability is below
   1e-15.
 
-Mark II and Brian2 use different random number generators (xoshiro256** here), so runs with Poisson input are
+Atlas and Brian2 use different random number generators (xoshiro256** here), so runs with Poisson input are
 compared by statistics only.
 
 ## Sparse update

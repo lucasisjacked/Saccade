@@ -1,4 +1,4 @@
-"""Helpers that build the same small network in Brian2 (numpy target) and in Saccade Mark II."""
+"""Helpers that build the same small network in Brian2 (numpy target) and in Saccade Atlas."""
 from __future__ import annotations
 
 import numpy as np

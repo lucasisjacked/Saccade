@@ -1,4 +1,4 @@
-# Mark I results
+# Mayflower results
 
 Checks of the fast simulator (`src/sim_fast.py`) against Brian2 running Shiu et al.'s model on the FlyWire v783 connectome. The first run was on 2026-11-24, inside the In-Flyght project. On 2026-12-16 the checks were run again from this repo. Every number below came out the same except the timings, which are listed twice in `timing.csv`.
 
@@ -69,4 +69,4 @@ It follows Brian2's per-step schedule (dt = 0.1 ms; state update, threshold, syn
 
 In Shiu's model as Brian2 runs it, synaptic input to a neuron is discarded while that neuron is refractory and in the step it spikes. The cause is the `(unless refractory)` flag on g in Shiu's equations. Removing the flag lets the input through (tested). A first version of the fast simulator without this rule fired 18 to 35% too fast in neurons directly downstream of the stimulated ones. With the rule, a deterministic two-neuron test (`src/two_neuron_test.py`) gives spike times identical to Brian2 at every weight tested (5, 10, 20, 40 and 80 synapses).
 
-This is a property of Shiu's published model, so Mark I copies it. It is also a modeling choice: real synapses don't stop delivering current while the target is refractory.
+This is a property of Shiu's published model, so Mayflower copies it. It is also a modeling choice: real synapses don't stop delivering current while the target is refractory.

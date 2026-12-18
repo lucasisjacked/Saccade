@@ -1,5 +1,5 @@
 /*
- * saccade_core.c: simulation core for Saccade Mark II.
+ * saccade_core.c: simulation core for Saccade Atlas.
  *
  * Clock-driven simulation of leaky integrate-and-fire populations on one fixed
  * time step. Units are ms and mV. The step order follows Brian2:
