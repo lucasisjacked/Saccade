@@ -1,12 +1,12 @@
 # Saccade
 
-Saccade is an extremely fast set of computational neuroscience simulators. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
+Saccade is an extremely fast set of spike network computational neuroscience simulators. Saccade came out of In-Flyght, a project that had to run the whole-brain model of Shiu et al. (2024) thousands of times.
 
 ## The problem with Brian2
 
 Shiu et al. run their model in Brian2. Brian2 takes any equations you write and builds code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and about 15 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
 
-## What Saccade does about it
+## What Saccade does differently
 
 Saccade gives up generality. The neuron and synapse types are fixed in the code, so each simulator is a compiled loop built around them. Atlas can also update only the neurons that have received input, which matters because only a few hundred of the 138,639 neurons fire at all in a trial.
 
@@ -31,6 +31,10 @@ Saccade Atlas is a C core called from Python. It runs networks of leaky integrat
 Against Brian2's C++ standalone mode, one thread each, Atlas ran 1.8 to 4.5 times faster on five networks (4,000 to 138,639 neurons). The average of the five median speed-ups is 3.0 times (3.1 times if each side's fastest run is used). On the fly brain model, 1 s of simulated time took 1.08 s against 3.07 s for Brian2. Mayflower is still faster than Atlas on that model, as you would expect from a simulator written for one model.
 
 Those timings are for the simulation loop only (building and compiling are left out on both sides) and come from a shared 2-core cloud machine whose results varied by about 40% between identical runs. They have not been repeated on a desktop. Brian2's multi-thread and GPU modes were not timed, and only Linux has been tested. The speed-up figures for Mayflower and Atlas use different Brian2 modes (default runtime mode and C++ standalone), so they should not be compared with each other. Install steps, tables and the rest of the caveats are in [`atlas/README.md`](atlas/README.md).
+
+## Limitations
+
+Saccade Mayflower and Atlas have only been tested on Linux machines.
 
 ## Credit
 
