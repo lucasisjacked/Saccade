@@ -79,7 +79,7 @@ speed-up is only listed where the spike statistics agree.
 | Brunel, delta, 400 Poisson inputs per neuron | 5,000 | 2.5 million | 2.06 (1.87 to 2.22) | 0.455 (0.441 to 0.470) | 4.5x | 4.2x |
 | random CUBA, heterogeneous delays | 10,000 | 1 million | 1.19 (1.16 to 1.46) | 0.647 (0.461 to 0.662) | 1.8x | 2.5x |
 | random CUBA, heterogeneous delays | 100,000 | 10 million | 21.9 (18.6 to 23.6) | 7.1 (7.1 to 14.2) | 3.1x | 2.6x |
-| fly brain, sugar experiment | 138,639 | 15 million | 3.07 (2.30 to 3.39) | 1.08 (0.65 to 1.35) | 2.8x | 3.5x |
+| fly brain, sugar experiment | 138,639 | 54.5 million | 3.07 (2.30 to 3.39) | 1.08 (0.65 to 1.35) | 2.8x | 3.5x |
 
 These numbers come from a shared 2-core cloud machine (Intel Xeon 2.3 GHz, gcc 13.3, Brian2 2.11.0; 5 repeats,
 3 for the 100,000-neuron network, 7 for the 10,000-neuron one and 10 for the fly brain). That machine is noisy:
