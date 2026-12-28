@@ -1,0 +1,593 @@
+{
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 2,
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "brian2": "2.11.0",
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "rows": {
+  "va": {
+   "name": "va",
+   "neurons": 4000,
+   "synapses": 319629,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    0.132939,
+    0.133389,
+    0.135793,
+    0.130707,
+    0.137191
+   ],
+   "myriad_loop_s": [
+    0.05875890499964953,
+    0.05089845900010914,
+    0.047300053000071784,
+    0.049055538999709825,
+    0.0497074730001259
+   ],
+   "brian2_build_s": 6.822754483352661,
+   "myriad_first_build_s": 0.4010194038687587,
+   "myriad_later_build_s": 0.011564416295641422,
+   "brian2_spikes": [
+    82747,
+    82747,
+    82747,
+    82747,
+    82747
+   ],
+   "myriad_spikes": [
+    82747,
+    82747,
+    82747,
+    82747,
+    82747
+   ],
+   "agree": true,
+   "agreement": "identical",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 2.68347980593707,
+   "ratio_best": 2.763358425830974
+  },
+  "brunel": {
+   "name": "brunel",
+   "neurons": 5000,
+   "synapses": 2500000,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    1.75322,
+    1.84853,
+    1.77627,
+    1.88509,
+    1.79278
+   ],
+   "myriad_loop_s": [
+    0.9375930689998313,
+    0.9423934689998532,
+    0.8981374959998902,
+    0.9054987299996355,
+    0.9089262090001284
+   ],
+   "brian2_build_s": 6.7998226502227785,
+   "myriad_first_build_s": 0.7967738247684792,
+   "myriad_later_build_s": 0.31940583684058765,
+   "brian2_spikes": [
+    221978,
+    224485,
+    225374,
+    223705,
+    225802
+   ],
+   "myriad_spikes": [
+    222248,
+    225525,
+    223658,
+    222663,
+    223829
+   ],
+   "agree": true,
+   "agreement": "z = -1.2",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 1.9724153426845972,
+   "ratio_best": 1.9520619145826357
+  },
+  "cuba10k": {
+   "name": "cuba10k",
+   "neurons": 10000,
+   "synapses": 1000000,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    2.01725,
+    1.59161,
+    1.60133,
+    1.57596,
+    1.59397
+   ],
+   "myriad_loop_s": [
+    0.5884086569999454,
+    0.5946469110003818,
+    0.5678931009997541,
+    0.7104141939998954,
+    0.5737980730000345
+   ],
+   "brian2_build_s": 5.980742515563964,
+   "myriad_first_build_s": 0.5417969742561581,
+   "myriad_later_build_s": 0.10218610073661694,
+   "brian2_spikes": [
+    559218,
+    558221,
+    558023,
+    558797,
+    558687
+   ],
+   "myriad_spikes": [
+    558410,
+    557540,
+    557674,
+    558859,
+    558725
+   ],
+   "agree": true,
+   "agreement": "z = +1.5",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 2.7089506264693655,
+   "ratio_best": 2.775099745402053
+  },
+  "cobahh": {
+   "name": "cobahh",
+   "neurons": 4000,
+   "synapses": 319629,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    4.69467,
+    4.81611,
+    4.74364,
+    4.73224,
+    9.00018
+   ],
+   "myriad_loop_s": [
+    0.6959641260000353,
+    0.6905284790000223,
+    0.6990245830002095,
+    0.6930881680000311,
+    0.6963426120000804
+   ],
+   "brian2_build_s": 6.315398416595459,
+   "myriad_first_build_s": 0.9414326864389295,
+   "myriad_later_build_s": 0.038307776656438364,
+   "brian2_spikes": [
+    153189,
+    153189,
+    153189,
+    153189,
+    153189
+   ],
+   "myriad_spikes": [
+    153189,
+    153189,
+    153189,
+    153189,
+    153189
+   ],
+   "agree": true,
+   "agreement": "identical",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 6.815926026623618,
+   "ratio_best": 6.7986623908669355
+  },
+  "izhikevich": {
+   "name": "izhikevich",
+   "neurons": 10000,
+   "synapses": 1000000,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    5.47466,
+    5.49013,
+    5.52128,
+    5.6679,
+    5.74196
+   ],
+   "myriad_loop_s": [
+    4.863187718000063,
+    5.01788610199992,
+    5.012470656000005,
+    5.456939125999725,
+    4.959791707000022
+   ],
+   "brian2_build_s": 5.645921388473511,
+   "myriad_first_build_s": 0.559405398760191,
+   "myriad_later_build_s": 0.119978556849901,
+   "brian2_spikes": [
+    2776806,
+    2776520,
+    2776788,
+    2776867,
+    2776811
+   ],
+   "myriad_spikes": [
+    2776774,
+    2776557,
+    2776416,
+    2776412,
+    2776922
+   ],
+   "agree": true,
+   "agreement": "z = +0.8",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 1.1015086928022098,
+   "ratio_best": 1.1257348713348452
+  },
+  "cuba100k": {
+   "name": "cuba100k",
+   "neurons": 100000,
+   "synapses": 10000000,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    22.3291,
+    22.96,
+    21.7146,
+    21.952,
+    21.8301
+   ],
+   "myriad_loop_s": [
+    8.156293922000259,
+    8.224284671000078,
+    8.038277344000107,
+    8.064552143000128,
+    7.952944333000232
+   ],
+   "brian2_build_s": 6.875378025436401,
+   "myriad_first_build_s": 1.6848344273039402,
+   "myriad_later_build_s": 1.2856501890094023,
+   "brian2_spikes": [
+    5563996,
+    5562645,
+    5557202,
+    5556304,
+    5557544
+   ],
+   "myriad_spikes": [
+    5558411,
+    5559462,
+    5560261,
+    5563679,
+    5558194
+   ],
+   "agree": true,
+   "agreement": "z = +1.6",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 2.7220358441173826,
+   "ratio_best": 2.7303850109822423
+  },
+  "stdp": {
+   "name": "stdp",
+   "neurons": 1200,
+   "synapses": 200000,
+   "duration_ms": 10000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    1.79019,
+    1.85987,
+    1.76664,
+    1.71791,
+    1.85613
+   ],
+   "myriad_loop_s": [
+    1.0211426770001708,
+    0.982726676999846,
+    0.9854070739997951,
+    1.0247405320001235,
+    1.010853693000172
+   ],
+   "brian2_build_s": 7.108134728012085,
+   "myriad_first_build_s": 0.4394443476885499,
+   "myriad_later_build_s": 0.016798226314449494,
+   "brian2_spikes": [
+    73570,
+    75901,
+    74861,
+    72906,
+    75397
+   ],
+   "myriad_spikes": [
+    76792,
+    73920,
+    74442,
+    75215,
+    74881
+   ],
+   "agree": true,
+   "agreement": "z = -1.2",
+   "final_state_gap": null,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 1.770968452107832,
+   "ratio_best": 1.7481055925382896
+  },
+  "graded": {
+   "name": "graded",
+   "neurons": 2000,
+   "synapses": 140000,
+   "duration_ms": 500.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    3.97704,
+    3.85924,
+    4.02701,
+    4.31948,
+    3.86964
+   ],
+   "myriad_loop_s": [
+    1.3499529689997871,
+    1.2032811280000715,
+    1.2342315509999935,
+    1.232651358000112,
+    1.2220865029999004
+   ],
+   "brian2_build_s": 3.8526077794647215,
+   "myriad_first_build_s": 0.27070900495345995,
+   "myriad_later_build_s": 0.030820921688018643,
+   "brian2_spikes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "myriad_spikes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "agree": true,
+   "agreement": "final v within 7e-15",
+   "final_state_gap": 7.105427357601002e-15,
+   "watched": null,
+   "brian2_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "myriad_watched": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ratio_median": 3.226411080625799,
+   "ratio_best": 3.207263797458785
+  },
+  "fly": {
+   "name": "fly",
+   "neurons": 138639,
+   "synapses": 15091983,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    2.71333,
+    2.80115,
+    2.83305,
+    3.01809,
+    3.51343
+   ],
+   "myriad_loop_s": [
+    0.2966955470001267,
+    0.3206228700000793,
+    0.377825803000178,
+    0.36970248099987657,
+    0.3793778019999081
+   ],
+   "brian2_build_s": 13.113266260070802,
+   "myriad_first_build_s": 1.2302276326263382,
+   "myriad_later_build_s": 0.729173228910895,
+   "brian2_spikes": [
+    13946,
+    13106,
+    13567,
+    13767,
+    13233
+   ],
+   "myriad_spikes": [
+    13450,
+    13574,
+    13883,
+    13431,
+    13622
+   ],
+   "agree": true,
+   "agreement": "z = +1.8",
+   "final_state_gap": null,
+   "watched": "MN9",
+   "brian2_watched": [
+    84,
+    84,
+    83,
+    86,
+    82
+   ],
+   "myriad_watched": [
+    82,
+    78,
+    87,
+    86,
+    87
+   ],
+   "ratio_median": 7.663053794872818,
+   "ratio_best": 9.145165903008452
+  },
+  "fly_every_neuron": {
+   "name": "fly_every_neuron",
+   "neurons": 138639,
+   "synapses": 15091983,
+   "duration_ms": 1000.0,
+   "dt_ms": 0.1,
+   "brian2_loop_s": [
+    2.7,
+    2.6444,
+    2.68106,
+    2.76902,
+    2.69828
+   ],
+   "myriad_loop_s": [
+    1.1836804260001372,
+    1.2155361469999661,
+    1.3016387749999012,
+    1.200603733999742,
+    1.3374050699999316
+   ],
+   "brian2_build_s": 13.339962530136109,
+   "myriad_first_build_s": 1.1975368152870942,
+   "myriad_later_build_s": 0.6969784684129081,
+   "brian2_spikes": [
+    13790,
+    13765,
+    13726,
+    13182,
+    13489
+   ],
+   "myriad_spikes": [
+    13450,
+    13574,
+    13883,
+    13431,
+    13622
+   ],
+   "agree": true,
+   "agreement": "z = +1.0",
+   "final_state_gap": null,
+   "watched": "MN9",
+   "brian2_watched": [
+    82,
+    77,
+    82,
+    79,
+    79
+   ],
+   "myriad_watched": [
+    82,
+    78,
+    87,
+    86,
+    87
+   ],
+   "ratio_median": 2.219827034070156,
+   "ratio_best": 2.2340489391514984
+  }
+ }
+}

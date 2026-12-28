@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saccade-myriad"
+version = "0.1.0"
+description = "Spiking and graded neural networks written as differential equations, compiled to C."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Lucas Watt" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "sympy>=1.12", "scipy>=1.11"]
+
+[project.optional-dependencies]
+files = ["pandas>=2", "pyarrow"]
+test = ["pytest", "brian2>=2.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+saccade_myriad = ["runtime/*.h"]
