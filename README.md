@@ -4,7 +4,7 @@ Saccade is a set of extremely fast computational neuroscience simulators, built 
 
 ## The problem with Brian2
 
-Shiu et al. run their model in Brian2. Brian2 takes any equations you write and builds code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and 54.5 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
+Shiu et al. run their model in Brian2. Brian2 takes equations you input and turns it into code to run them, which is why so many labs use it. A simulator that general can't be built around any one model, and for one fixed job like this it is slow. The fly brain model has 138,639 neurons and 54.5 million synapses. In Brian2's default mode, one 1-second trial took 5.8 to 12.6 s on the 2-core cloud machine used for the timings here. In-Flyght needed thousands of trials with different inputs and different weights, so every sweep meant hours of waiting.
 
 ## What Saccade does differently
 
@@ -34,17 +34,21 @@ Those timings are for the simulation loop only (building and compiling are left 
 
 ## Saccade Myriad
 
-Saccade Myriad takes differential equations written the way Brian2 takes them, writes a C program for that model and runs it from Python. With the same input, it gives the same spikes as Brian2 on the fly brain model and on a test model built on the *C. elegans* connectome.
+Saccade Myriad takes differential equations written the way Brian2 takes them, writes a C program for that model, and runs it from Python. With the same input, it gives the same spikes as Brian2 on the fly brain model and on a test model built on the *C. elegans* connectome.
 
-Against Brian2's C++ standalone mode, one thread each, it ran 1.1 to 7.7 times faster on nine networks (1,200 to 138,639 neurons). The top figure is the fly brain, where most of the gain comes from skipping neurons that cannot change. With that turned off it is 2.2 times. These timings come from the same kind of shared cloud machine as the ones above and have not been repeated on a desktop. They were run separately from Atlas's, so the two sets should not be compared. Features, limits and the full table are in [`myriad/README.md`](myriad/README.md).
+Against Brian2's C++ standalone mode with one thread each, it ran 1.1 to 7.7 times faster on nine networks (1,200 to 138,639 neurons). Features, limits and the full table are in [`myriad/README.md`](myriad/README.md).
+
+Saccade Myriad v2 is currently in testing and will (hopefully) be significantly faster than any other spiking neural network simulator on a single thread CPU across any connectome.
 
 ## Limitations
 
-Saccade has only been tested on Linux machines.
+Saccade has only been tested on Linux and Windows machines.
 
 ## Credit
 
-The model, the connectome files and the experiment definitions are from Shiu et al. (2024), *Nature* 634, 210-219, https://doi.org/10.1038/s41586-024-07763-9. Their code is at [philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model) (MIT license, copy in [`third_party/LICENSE-Shiu`](third_party/LICENSE-Shiu)). The connectome is FlyWire (Dorkenwald et al. 2024, *Nature*).
+The model, the connectome files, and the experiment definitions are from Shiu et al. (2024), *Nature* 634, 210-219, https://doi.org/10.1038/s41586-024-07763-9. Their code is at [philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model) (MIT license, copy in [`third_party/LICENSE-Shiu`](third_party/LICENSE-Shiu)).
+
+The connectome used is FlyWire (Dorkenwald et al. 2024, *Nature*).
 
 ## License
 
