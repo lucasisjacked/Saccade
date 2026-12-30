@@ -1,7 +1,14 @@
-# downloaded data: rebuilt by mayflower/get_data.sh, never committed
-mayflower/data/
+# downloaded data, rebuilt by fly/get_data.sh
+fly/data/
 
+# build and benchmark output
+results/
+**/benchmarks/out/
 __pycache__/
 *.pyc
+*.so
+build/
+*.egg-info/
+.pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
